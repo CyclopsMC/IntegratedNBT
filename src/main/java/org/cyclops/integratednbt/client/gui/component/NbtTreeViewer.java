@@ -8,7 +8,6 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.nbt.*;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import org.cyclops.integrateddynamics.api.evaluate.variable.IValue;
 import org.cyclops.integrateddynamics.api.evaluate.variable.IValueType;
 import org.cyclops.integratednbt.evaluate.nbt.NbtValueConverter;
@@ -328,7 +327,7 @@ public abstract class NbtTreeViewer {
     }
 
     public void mouseClicked(MouseButtonEvent event) {
-        if (event.button() == 0) { // Left click
+        if (event.isLeftMouse()) {
             // Check if clicking on the scrollbar track
             if (this.maxScroll > 0 && this.isMouseOnScrollbarTrack(event.x(), event.y())) {
                 this.isScrollbarDragging = true;
@@ -348,7 +347,7 @@ public abstract class NbtTreeViewer {
                 this.selecting = this.hoveringPath;
                 this.onUpdateSelectedPath(this.hoveringPath, this.hoveringNBTNode);
             }
-        } else if (event.button() == 1) { // Right click
+        } else if (event.isRightMouse()) {
             if (this.hoveringPath != null && isNodeExpandable(this.hoveringNBTNode)) {
                 this.toggleExpanded(this.hoveringPath);
             }
@@ -356,15 +355,15 @@ public abstract class NbtTreeViewer {
     }
 
     public boolean mouseDragged(MouseButtonEvent event) {
-        if (event.button() == 0 && this.isScrollbarDragging) {
+        if (event.isLeftMouse() && this.isScrollbarDragging) {
             int thumbHeight = this.getScrollbarThumbHeight();
             int trackAvailableHeight = this.height - SCROLL_BAR_PADDING * 2 - thumbHeight;
             int newThumbRelative = (int) (event.y() - this.top - this.scrollbarDragOffsetY - SCROLL_BAR_PADDING);
-            newThumbRelative = Mth.clamp(newThumbRelative, 0, trackAvailableHeight);
+            newThumbRelative = Math.max(0, Math.min(newThumbRelative, trackAvailableHeight));
             int newScroll = trackAvailableHeight > 0
                 ? (int) ((double) newThumbRelative / trackAvailableHeight * this.maxScroll)
                 : 0;
-            newScroll = Mth.clamp(newScroll, 0, this.maxScroll);
+            newScroll = Math.clamp(newScroll, 0, this.maxScroll);
             if (this.scrollTop.get() != newScroll) {
                 this.scrollTop.set(newScroll);
                 this.startScrollTransition();
@@ -375,7 +374,7 @@ public abstract class NbtTreeViewer {
     }
 
     public void mouseReleased(MouseButtonEvent event) {
-        if (event.button() == 0) {
+        if (event.isLeftMouse()) {
             this.isScrollbarDragging = false;
         }
     }

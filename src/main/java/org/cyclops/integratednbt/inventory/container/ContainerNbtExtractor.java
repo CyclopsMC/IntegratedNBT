@@ -38,8 +38,8 @@ public class ContainerNbtExtractor extends AbstractContainerMenu {
         private int baseX;
         private int baseY;
 
-        public ResponsiveSlot(Container inventoryIn, int index, int baseX, int baseY) {
-            super(inventoryIn, index, baseX, baseY);
+        public ResponsiveSlot(Container inventoryIn, int index, int baseX, int baseY, Slot.Section section) {
+            super(inventoryIn, index, baseX, baseY, section);
             this.baseX = baseX;
             this.baseY = baseY;
         }
@@ -51,8 +51,8 @@ public class ContainerNbtExtractor extends AbstractContainerMenu {
     }
 
     private static class VariableSlot extends ResponsiveSlot {
-        public VariableSlot(Container inventoryIn, int index, int baseX, int baseY) {
-            super(inventoryIn, index, baseX, baseY);
+        public VariableSlot(Container inventoryIn, int index, int baseX, int baseY, Slot.Section section) {
+            super(inventoryIn, index, baseX, baseY, section);
         }
 
         @Override
@@ -68,13 +68,13 @@ public class ContainerNbtExtractor extends AbstractContainerMenu {
 
     private static class VarOutSlot extends VariableSlot {
         public VarOutSlot(Container inventoryIn, int index, int baseX, int baseY) {
-            super(inventoryIn, index, baseX, baseY);
+            super(inventoryIn, index, baseX, baseY, Slot.Section.RESULT);
         }
     }
 
     private static class SrcNBTSlot extends VariableSlot {
         public SrcNBTSlot(Container inventoryIn, int index, int baseX, int baseY) {
-            super(inventoryIn, index, baseX, baseY);
+            super(inventoryIn, index, baseX, baseY, Slot.Section.INPUT);
         }
     }
 
@@ -108,12 +108,13 @@ public class ContainerNbtExtractor extends AbstractContainerMenu {
                     playerInventory,
                     j + i * 9 + 9,
                     9 + j * 18,
-                    28 + i * 18
+                    28 + i * 18,
+                    Slot.Section.INVENTORY
                 ));
             }
         }
         for (int i = 0; i < 9; i++) {
-            this.addSlot(new ResponsiveSlot(playerInventory, i, 9 + i * 18, 86));
+            this.addSlot(new ResponsiveSlot(playerInventory, i, 9 + i * 18, 86, Slot.Section.HOTBAR));
         }
     }
 

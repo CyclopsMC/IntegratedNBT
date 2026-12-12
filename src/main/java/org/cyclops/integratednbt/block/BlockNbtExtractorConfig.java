@@ -1,6 +1,6 @@
 package org.cyclops.integratednbt.block;
 
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import org.cyclops.cyclopscore.config.extendedconfig.BlockConfigCommon;
 import org.cyclops.integratednbt.IntegratedNbt;
 
@@ -17,7 +17,7 @@ public class BlockNbtExtractorConfig extends BlockConfigCommon<IntegratedNbt> {
                 "nbt_extractor",
                 (eConfig, props) -> new BlockNbtExtractor(props
                         .strength(5.0F)
-                        .sound(SoundType.METAL)),
+                        .sound(BlockSoundSets.METAL)),
                 getDefaultItemConstructor(IntegratedNbt._instance)
         );
     }

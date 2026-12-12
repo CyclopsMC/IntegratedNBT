@@ -11,7 +11,7 @@ import org.cyclops.cyclopscore.config.extendedconfig.DummyConfigCommon;
  */
 public class GeneralConfig extends DummyConfigCommon<IntegratedNbt> {
 
-    @ConfigurablePropertyCommon(category = "general", comment = "The base energy usage for the NBT Extractor.", minimalValue = 0, configLocation = ModConfigLocation.SERVER)
+    @ConfigurablePropertyCommon(category = "general", comment = "The base energy usage for the NBT Extractor.", minimalValue = 0, configLocation = ModConfigLocation.SYNCED)
     public static int nbtExtractorBaseConsumption = 2;
 
     public GeneralConfig() {
