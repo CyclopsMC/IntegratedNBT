@@ -118,7 +118,7 @@ public class ItemNbtExtractorRemote extends Item {
         IModHelpers.get().getBlockEntityHelpers().get(level, pos, BlockEntityNbtExtractor.class)
                 .ifPresent(blockEntity -> {
                     blockEntity.refreshVariables(true);
-                    playerMP.openMenu(blockEntity, buf -> buf.writeBlockPos(pos));
+                    IModHelpers.get().getMinecraftHelpers().openMenu(playerMP, blockEntity, buf -> buf.writeBlockPos(pos));
                 });
     }
 

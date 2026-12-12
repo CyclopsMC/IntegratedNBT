@@ -1,7 +1,7 @@
 package org.cyclops.integratednbt.client.gui.component;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.util.ARGB;
 
 /**
@@ -25,13 +25,13 @@ public class TexturePart {
     }
 
     public void renderTo(GuiGraphicsExtractor gui, int x, int y) {
-        gui.blit(RenderPipelines.GUI_TEXTURED, this.texture.getResourceLocation(),
+        gui.blit(GuiPipeline.TEXTURED, this.texture.getResourceLocation(),
             x, y, (float) this.x, (float) this.y,
             this.width, this.height, this.width, this.height, TEXTURE_SIZE, TEXTURE_SIZE);
     }
 
     public void renderTo(GuiGraphicsExtractor gui, int x, int y, int color) {
-        gui.blit(RenderPipelines.GUI_TEXTURED, this.texture.getResourceLocation(),
+        gui.blit(GuiPipeline.TEXTURED, this.texture.getResourceLocation(),
             x, y, (float) this.x, (float) this.y,
             this.width, this.height, this.width, this.height, TEXTURE_SIZE, TEXTURE_SIZE, ARGB.opaque(color));
     }
@@ -39,7 +39,7 @@ public class TexturePart {
     public void renderToScaled(GuiGraphicsExtractor gui, int x, int y, int width, int height) {
         int destWidth = width == -1 ? this.width : width;
         int destHeight = height == -1 ? this.height : height;
-        gui.blit(RenderPipelines.GUI_TEXTURED, this.texture.getResourceLocation(),
+        gui.blit(GuiPipeline.TEXTURED, this.texture.getResourceLocation(),
             x, y, (float) this.x, (float) this.y,
             destWidth, destHeight, this.width, this.height, TEXTURE_SIZE, TEXTURE_SIZE);
     }
@@ -47,7 +47,7 @@ public class TexturePart {
     public void renderToScaled(GuiGraphicsExtractor gui, int x, int y, int width, int height, int color) {
         int destWidth = width == -1 ? this.width : width;
         int destHeight = height == -1 ? this.height : height;
-        gui.blit(RenderPipelines.GUI_TEXTURED, this.texture.getResourceLocation(),
+        gui.blit(GuiPipeline.TEXTURED, this.texture.getResourceLocation(),
             x, y, (float) this.x, (float) this.y,
             destWidth, destHeight, this.width, this.height, TEXTURE_SIZE, TEXTURE_SIZE, ARGB.opaque(color));
     }

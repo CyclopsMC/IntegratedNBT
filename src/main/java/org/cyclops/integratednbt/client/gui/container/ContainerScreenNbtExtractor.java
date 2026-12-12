@@ -307,6 +307,8 @@ public class ContainerScreenNbtExtractor extends AbstractContainerScreen<Contain
             (containerWidth - INVENTORY_WIDTH) / 2,
             containerHeight - INVENTORY_HEIGHT
         );
+        // Slot widgets snapshot slot positions, so rebuild them after moving slots
+        this.updateSlotWidgets();
         this.treeViewer.updateBounds(
             this.padding + SIDE_BORDER_SIZE,
             this.padding + TOP_BORDER_SIZE,
@@ -380,19 +382,24 @@ public class ContainerScreenNbtExtractor extends AbstractContainerScreen<Contain
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
         this.outputModeButton.drawHover(guiGraphics, mouseX, mouseY);
         this.autoRefreshButton.drawHover(guiGraphics, mouseX, mouseY);
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        this.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
+        this.treeViewer.renderTooltip(guiGraphics, guiGraphics.mouseX(), guiGraphics.mouseY());
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractContents(GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
+        float partialTicks = guiGraphics.partialTicks();
         // Draw the GUI frame background BEFORE super, so items/slots are rendered on top of it.
         this.renderGuiParts(guiGraphics);
         guiGraphics.text(
@@ -424,13 +431,7 @@ public class ContainerScreenNbtExtractor extends AbstractContainerScreen<Contain
         }
         guiGraphics.disableScissor();
         // Draw widgets (buttons) + labels + slot highlights + item icons on top of the GUI frame.
-        super.extractContents(guiGraphics, mouseX, mouseY, partialTicks);
-    }
-
-    @Override
-    protected void extractTooltip(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractTooltip(guiGraphics, mouseX, mouseY);
-        this.treeViewer.renderTooltip(guiGraphics, mouseX, mouseY);
+        super.extractContents(guiGraphics);
     }
 
     @Override
