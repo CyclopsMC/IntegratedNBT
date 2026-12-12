@@ -399,7 +399,6 @@ public class ContainerScreenNbtExtractor extends AbstractContainerScreen<Contain
     public void extractContents(GuiGraphicsExtractor guiGraphics) {
         int mouseX = guiGraphics.mouseX();
         int mouseY = guiGraphics.mouseY();
-        float partialTicks = guiGraphics.partialTicks();
         // Draw the GUI frame background BEFORE super, so items/slots are rendered on top of it.
         this.renderGuiParts(guiGraphics);
         guiGraphics.text(
