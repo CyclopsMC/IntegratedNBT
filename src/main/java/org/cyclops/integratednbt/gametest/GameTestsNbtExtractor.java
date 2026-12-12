@@ -9,6 +9,7 @@ import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.animal.sheep.Sheep;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.storage.TagValueOutput;
 import org.apache.commons.lang3.tuple.Pair;
 import org.cyclops.cyclopscore.datastructure.Wrapper;
@@ -416,6 +417,34 @@ public class GameTestsNbtExtractor {
                 helper.getLevel().dimension().identifier().toString(),
                 "Remote item dimension key mismatch");
 
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE_EMPTY, timeoutTicks = TIMEOUT)
+    public void testNbtExtractorPersistence(GameTestHelper helper) {
+        helper.setBlock(POS, RegistryEntries.BLOCK_NBT_EXTRACTOR.value());
+        BlockEntityNbtExtractor nbtExtractor = helper.getBlockEntity(POS, BlockEntityNbtExtractor.class);
+        SegmentedNbtPath path = new SegmentedNbtPath();
+        path.pushKey("Health");
+        nbtExtractor.setExtractionPath(path);
+        nbtExtractor.setOutputMode(NbtExtractorOutputMode.OPERATOR);
+        nbtExtractor.setDefaultNBTId(DEFAULT_NBT_ID_FLOAT);
+        nbtExtractor.updateAutoRefresh(false);
+
+        CompoundTag tag = nbtExtractor.saveWithFullMetadata(helper.getLevel().registryAccess());
+        BlockEntity loaded = BlockEntity.loadStatic(helper.absolutePos(POS), nbtExtractor.getBlockState(), tag, helper.getLevel().registryAccess());
+
+        helper.assertTrue(loaded instanceof BlockEntityNbtExtractor, "Loaded block entity is not an NBT extractor");
+        BlockEntityNbtExtractor loadedExtractor = (BlockEntityNbtExtractor) loaded;
+        helper.assertValueEqual(loadedExtractor.getExtractionPath(), path, "extraction path");
+        helper.assertValueEqual(loadedExtractor.getOutputMode(), NbtExtractorOutputMode.OPERATOR, "output mode");
+        helper.assertFalse(loadedExtractor.isAutoRefresh(), "auto refresh");
+        helper.assertTrue(loadedExtractor.isShouldRefreshVariable(), "refresh after load");
+        // Cable connections are intentionally recomputed after loading.
+        CompoundTag resaved = loadedExtractor.saveWithFullMetadata(helper.getLevel().registryAccess());
+        resaved.remove("connected");
+        tag.remove("connected");
+        helper.assertValueEqual(resaved, tag, "re-saved tag");
         helper.succeed();
     }
 }
